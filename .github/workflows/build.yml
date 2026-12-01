@@ -4,12 +4,6 @@ on: [push, workflow_dispatch]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Geode CLI
-        uses: geode-sdk/install-geode-cli@v1
-
-      - name: Build Mod
-        run: geode package new --no-interaction || geode build --platform android64
+    uses: geode-sdk/build-geode-mod/.github/workflows/build.yml@main
+    with:
+      platforms: android64
